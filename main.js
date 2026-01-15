@@ -1,0 +1,143 @@
+// ==========================================
+// User Stories M3 - SPA Logic
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    setupNavigation();
+    setupWeek1();
+    setupWeek2();
+});
+
+function setupNavigation() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.week-section');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            if (link.classList.contains('disabled')) return;
+
+            // Remove active from all links
+            navLinks.forEach(l => l.classList.remove('active'));
+            // Add active to clicked link
+            link.classList.add('active');
+
+            // Hide all sections, Show target
+            const targetId = link.getAttribute('data-target');
+            sections.forEach(section => {
+                if (section.id === targetId) {
+                    section.classList.remove('d-none');
+                } else {
+                    section.classList.add('d-none');
+                }
+            });
+        });
+    });
+}
+
+
+// ==========================================
+// WEEK 1 LOGIC
+// ==========================================
+function setupWeek1() {
+    const btnRun = document.getElementById('btn-run-week1');
+    const outputDiv = document.getElementById('week1-output');
+    const resultText = document.getElementById('week1-result-text');
+
+    if (btnRun) {
+        btnRun.addEventListener('click', () => {
+            const nombre = prompt("Week 1: ¿Cómo te llamas?");
+            if (nombre === null) return; // User cancelled
+
+            const edadStr = prompt("Week 1: ¿Cuántos años tienes?");
+            if (edadStr === null) return;
+
+            const edad = Number(edadStr);
+            let mensaje = "";
+
+            if (isNaN(edad) || edadStr.trim() === "") {
+                mensaje = "Entrada inválida: por favor ingresa un número válido.";
+                console.error(mensaje);
+                outputDiv.className = "mt-4 alert alert-danger";
+            } else {
+                if (edad < 18) {
+                    mensaje = `Hola ${nombre}, todavía eres menor de edad. ¡Disfruta aprendiendo!`;
+                } else {
+                    mensaje = `Hola ${nombre}, eres mayor de edad. ¡Éxitos en tus proyectos!`;
+                }
+                console.log(mensaje);
+                outputDiv.className = "mt-4 alert alert-success";
+                alert(mensaje);
+            }
+
+            resultText.textContent = mensaje;
+            outputDiv.classList.remove('d-none');
+        });
+    }
+}
+
+// ==========================================
+// WEEK 2 LOGIC
+// ==========================================
+function setupWeek2() {
+    const listContainer = document.getElementById('product-list');
+    const setOutput = document.getElementById('set-output');
+    const btnRunSets = document.getElementById('btn-run-sets');
+
+    // Data from gestion_datos.js
+    const productos = {
+        producto1: { id: 1, nombre: "Laptop HP", precio: 2500000 },
+        producto2: { id: 2, nombre: "Mouse Logitech", precio: 45000 },
+        producto3: { id: 3, nombre: "Teclado Mecánico", precio: 180000 },
+        producto4: { id: 4, nombre: "Monitor Samsung", precio: 850000 },
+        producto5: { id: 5, nombre: "Audífonos Sony", precio: 120000 }
+    };
+
+    // Render Products
+    if (listContainer) {
+        listContainer.innerHTML = ''; // Clear initial
+        Object.values(productos).forEach(prod => {
+            const item = document.createElement('div');
+            item.className = 'list-group-item d-flex justify-content-between align-items-center';
+            item.innerHTML = `
+                <span>${prod.nombre}</span>
+                <span class="badge bg-primary rounded-pill">$${prod.precio.toLocaleString()}</span>
+            `;
+            listContainer.appendChild(item);
+        });
+    }
+
+    // Set Operations Logic
+    if (btnRunSets) {
+        btnRunSets.addEventListener('click', () => {
+            let log = "";
+            const logLine = (text) => log += `> ${text}\n`;
+
+            const numerosConDuplicados = [1, 2, 3, 4, 5, 2, 3, 6, 7, 8, 1, 9, 10, 5];
+            logLine("Array original con duplicados:");
+            logLine(`[${numerosConDuplicados.join(', ')}]`);
+            logLine("");
+
+            logLine("Creando Set (eliminando duplicados)...");
+            const numerosUnicos = new Set(numerosConDuplicados);
+            logLine(`Set: {${Array.from(numerosUnicos).join(', ')}}`);
+            logLine("");
+
+            logLine("Agregando el número 15...");
+            numerosUnicos.add(15);
+            logLine(`Set: {${Array.from(numerosUnicos).join(', ')}}`);
+            
+            const buscar = 7;
+            logLine(`¿Existe el ${buscar}? ${numerosUnicos.has(buscar)}`);
+            
+            const eliminar = 3;
+            logLine(`Eliminando el ${eliminar}...`);
+            numerosUnicos.delete(eliminar);
+            logLine(`Set final: {${Array.from(numerosUnicos).join(', ')}}`);
+
+            setOutput.innerHTML = `<pre>${log}</pre>`;
+        });
+    }
+}
+
