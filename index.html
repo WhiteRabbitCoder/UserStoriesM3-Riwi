@@ -26,7 +26,7 @@
                         <a class="nav-link" href="#" data-target="week-2">Semana 2</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link disabled" href="#" data-target="week-3">Semana 3 (Próximamente)</a>
+                        <a class="nav-link" href="#" data-target="week-3">Semana 3</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link disabled" href="#" data-target="week-4">Semana 4 (Próximamente)</a>
@@ -103,11 +103,35 @@ if (edad < 18) {
             </div>
         </section>
 
-        <!-- Placeholders for other weeks -->
+        <!-- Week 3 Content -->
         <section id="week-3" class="week-section d-none">
-            <h2>Semana 3</h2>
-            <p>Contenido no disponible aún.</p>
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h2 class="h4 mb-0">Semana 3: Notas Rápidas (DOM & LocalStorage)</h2>
+                </div>
+                <div class="card-body">
+                    <p class="instrucciones mb-3">
+                        Escribe algo rápido y guarda tu nota. Se mantiene aunque recargues la página.
+                    </p>
+
+                    <div class="input-group mb-3">
+                        <input type="text" id="inputNota" class="form-control" placeholder="Anota aquí..." aria-label="Nota">
+                        <button class="btn btn-dark" type="button" id="btnAgregar">Agregar Nota</button>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0">Mis Notas</h5>
+                        <span id="contador" class="badge bg-secondary">0 notas guardadas</span>
+                    </div>
+
+                    <ul id="listaNotas" class="list-group">
+                        <!-- Las notas se agregarán aquí dinámicamente -->
+                    </ul>
+                </div>
+            </div>
         </section>
+
+        <!-- Placeholders for other weeks -->
         <section id="week-4" class="week-section d-none">
             <h2>Semana 4</h2>
             <p>Contenido no disponible aún.</p>

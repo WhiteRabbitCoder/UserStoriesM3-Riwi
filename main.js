@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupNavigation();
     setupWeek1();
     setupWeek2();
+    setupWeek3();
 });
 
 function setupNavigation() {
@@ -140,4 +141,92 @@ function setupWeek2() {
         });
     }
 }
+
+// ==========================================
+// WEEK 3 LOGIC
+// ==========================================
+function setupWeek3() {
+    const inputNota = document.getElementById('inputNota');
+    const btnAgregar = document.getElementById('btnAgregar');
+    const listaNotas = document.getElementById('listaNotas');
+    const contadorElemento = document.getElementById('contador');
+
+    if (!inputNota) return; // Guard clause
+
+    let notas = [];
+
+    // Functions
+    const actualizarContador = () => {
+        const cantidad = notas.length;
+        contadorElemento.textContent = `${cantidad} ${cantidad === 1 ? 'nota guardada' : 'notas guardadas'}`;
+    };
+
+    const guardarEnLocalStorage = () => {
+        localStorage.setItem('notas_spa', JSON.stringify(notas));
+    };
+
+    const renderizarNotas = () => {
+        listaNotas.innerHTML = '';
+        notas.forEach((nota, index) => {
+            const li = document.createElement('li');
+            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            
+            const textoSpan = document.createElement('span');
+            textoSpan.textContent = nota;
+            
+            const btnEliminar = document.createElement('button');
+            btnEliminar.className = 'btn btn-danger btn-sm';
+            btnEliminar.textContent = 'Eliminar';
+            btnEliminar.onclick = () => eliminarNota(index);
+
+            li.appendChild(textoSpan);
+            li.appendChild(btnEliminar);
+            listaNotas.appendChild(li);
+        });
+        actualizarContador();
+    };
+
+    const cargarDesdeLocalStorage = () => {
+        const notasGuardadas = localStorage.getItem('notas_spa');
+        if (notasGuardadas) {
+            notas = JSON.parse(notasGuardadas);
+            renderizarNotas();
+        }
+    };
+
+    const agregarNota = () => {
+        const textoNota = inputNota.value.trim();
+        if (textoNota) {
+            notas.push(textoNota);
+            guardarEnLocalStorage();
+            renderizarNotas();
+            inputNota.value = '';
+            inputNota.focus();
+        } else {
+            alert('Por favor, escribe algo antes de agregar.');
+        }
+    };
+
+    const eliminarNota = (index) => {
+        const confirmacion = confirm(`¿Estás seguro de eliminar la nota: "${notas[index]}"?`);
+        if (confirmacion) {
+            notas.splice(index, 1);
+            guardarEnLocalStorage();
+            renderizarNotas();
+        }
+    };
+
+    // Event Listeners
+    btnAgregar.addEventListener('click', agregarNota);
+
+    inputNota.addEventListener('keypress', (evento) => {
+        if (evento.key === 'Enter') {
+            agregarNota();
+        }
+    });
+
+    // Init
+    cargarDesdeLocalStorage();
+}
+
 
