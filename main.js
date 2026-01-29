@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupWeek1();
     setupWeek2();
     setupWeek3();
+    setupWeek4();
 });
 
 function setupNavigation() {
@@ -229,4 +230,4 @@ function setupWeek3() {
     cargarDesdeLocalStorage();
 }
 
-
+//

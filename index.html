@@ -29,7 +29,7 @@
                         <a class="nav-link" href="#" data-target="week-3">Semana 3</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link disabled" href="#" data-target="week-4">Semana 4 (Próximamente)</a>
+                        <a class="nav-link" href="#" data-target="week-4">Semana 4</a>
                     </li>
                 </ul>
             </div>
@@ -131,10 +131,80 @@ if (edad < 18) {
             </div>
         </section>
 
-        <!-- Placeholders for other weeks -->
+        <!-- Week 4 Content -->
         <section id="week-4" class="week-section d-none">
-            <h2>Semana 4</h2>
-            <p>Contenido no disponible aún.</p>
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-indigo text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h2 class="h4 mb-0"><i class="bi bi-box-seam"></i> Gestión de Productos (CRUD)</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Formulario -->
+                        <div class="col-md-4 mb-4">
+                            <div class="card bg-light border-0">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3" id="form-title">Nuevo Producto</h5>
+                                    <form id="product-form">
+                                        <input type="hidden" id="product-id">
+                                        <div class="mb-3">
+                                            <label for="product-name" class="form-label">Nombre</label>
+                                            <input type="text" class="form-control" id="product-name" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="product-price" class="form-label">Precio</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="product-price" required min="0">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="product-desc" class="form-label">Descripción</label>
+                                            <textarea class="form-control" id="product-desc" rows="3"></textarea>
+                                        </div>
+                                        <div class="d-grid">
+                                            <button type="submit" class="btn btn-primary" id="btn-save-product">
+                                                Guardar Producto
+                                            </button>
+                                            <button type="button" class="btn btn-secondary mt-2 d-none" id="btn-cancel-edit">
+                                                Cancelar
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Productos -->
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0">Inventario</h5>
+                                <button class="btn btn-outline-success btn-sm" id="btn-mock-sync">
+                                    <i class="bi bi-arrow-repeat"></i> Simular Sync
+                                </button>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Precio</th>
+                                            <th class="text-end">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body">
+                                        <!-- Products rendered here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="empty-state" class="text-center py-4 text-muted d-none">
+                                <i class="bi bi-inbox fs-1"></i>
+                                <p>No hay productos registrados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </div>
 
