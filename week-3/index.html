@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas rápidas — Gestión DOM</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Mi cuaderno de notas</h1>
+    <p class="instrucciones">
+        Escribe algo rápido y guarda tu nota. Se mantiene aunque recargues la página.
+    </p>
+
+    <div class="input-container">
+        <input
+                type="text"
+                id="inputNota"
+                placeholder="Anota aquí..."
+                aria-label="Campo de texto para nueva nota"
+        >
+        <button id="btnAgregar">Agregar</button>
+    </div>
+
+    <ul id="listaNotas"></ul>
+
+    <div class="contador" id="contador">0 notas guardadas</div>
+</div>
+
+<script src="manipulacion_dom.js"></script>
+</body>
+</html>
